@@ -10,30 +10,44 @@
             --accent: #00b894;
         }
 
-        body {
+body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* --- GIỮ NGUYÊN LINK HÌNH CỦA BẠN --- */
-            background-image: url('https://lh3.googleusercontent.com/d/1lA7tEPfHucA53KA9WI2dkFL1ZSijjQ84');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            height: 100vh;
+            background: #1a120b;
+            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
             margin: 0;
             overflow: hidden;
+            position: relative;
         }
 
+        /* Lớp nền mờ tràn full màn hình */
         body::before {
             content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.2);
+            position: fixed;
+            inset: 0;
+            background-image: url('./Picture/z7419246132206_3b59618ddf4ce580731d8e6b9c376fa7.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(22px) brightness(0.65);
+            transform: scale(1.08);
             z-index: 0;
         }
 
+        /* Lớp ảnh gốc hiện trọn vẹn 100% không bị cắt */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url('./Picture/z7419246132206_3b59618ddf4ce580731d8e6b9c376fa7.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+        }
+
+        
         .container {
             position: relative;
             z-index: 10;

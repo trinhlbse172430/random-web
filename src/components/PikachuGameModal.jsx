@@ -3,15 +3,30 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { playSound } from '../utils/sound';
 
-const SAVE_KEY = 'nquynh_pikachu_save_v2';
+const SAVE_KEY = 'nquynh_pikachu_save_v3';
 const HIGHSCORE_KEY = 'nquynh_pikachu_highscore';
 
-const ICONS = [
-  '🐶', '🐱', '🐰', '🐻', '🐼', '🦊', '🐸', '🐷',
-  '🐧', '🐥', '🦉', '🦄', '🐝', '🐞', '🦋', '🐢',
-  '🦖', '🦕', '🐙', '🐳', '🦀', '🐬', '🦁', '🐯',
-  '🐨', '🐮', '🐵', '🐔', '🍓', '🍉',
+// 30 Pokémon chuẩn game Pikachu cổ điển 2003 (PokeAPI pixel sprites)
+const POKEMON_IDS = [
+  '25', '1', '4', '7', '39', '133', '54', '143', '175', '52',
+  '151', '172', '94', '129', '132', '79', '152', '155', '158', '183',
+  '35', '37', '58', '104', '131', '147', '149', '196', '197', '255',
 ];
+
+const FALLBACK_EMOJIS = [
+  '⚡', '🌱', '🔥', '💧', '🎤', '🦊', '🦆', '😴', '🥚', '🐱',
+  '🌸', '💛', '👻', '🐟', '🟣', '🩷', '🍃', '🦔', '🐊', '🔵',
+  '🌙', '🧡', '🐶', '🦴', '🦕', '🐉', '🐲', '🔮', '🖤', '🐥',
+];
+
+function getPokemonSpriteUrl(id) {
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+}
+
+function getFallbackEmoji(id) {
+  const idx = POKEMON_IDS.indexOf(String(id));
+  return idx >= 0 ? FALLBACK_EMOJIS[idx] : '⚡';
+}
 
 const GRAVITY_MODES = [
   'none', 'down', 'up', 'left', 'right',
@@ -223,7 +238,8 @@ function createLevelConfig(levelIndex) {
   const pairsLeft = (ROWS * COLS) / 2;
   const deck = [];
   for (let i = 0; i < pairsLeft; i++) {
-    deck.push(ICONS[i % ICONS.length], ICONS[i % ICONS.length]);
+    const pid = POKEMON_IDS[i % POKEMON_IDS.length];
+    deck.push(pid, pid);
   }
   deck.sort(() => Math.random() - 0.5);
 
@@ -282,6 +298,7 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
   const [floatingScores, setFloatingScores] = useState([]);
   const [tileBursts, setTileBursts] = useState([]);
   const [shakeCell, setShakeCell] = useState(null);
+  const [brokenSprites, setBrokenSprites] = useState({});
 
   const lastMatchTimeRef = useRef(0);
   const wrapperRef = useRef(null);
@@ -402,9 +419,13 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
     onToast('💾 Đã khôi phục ván chơi cũ!');
   };
 
-  // On modal open
+  // Preload Pokémon sprites + check saved game on modal open
   useEffect(() => {
     if (!open) return;
+    POKEMON_IDS.forEach((id) => {
+      const img = new Image();
+      img.src = getPokemonSpriteUrl(id);
+    });
     const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (saved && saved.pairsLeft > 0 && saved.lives > 0 && Array.isArray(saved.board) && saved.board.length > 0) {
       setSavedSummary(`Vòng ${saved.currentLevelIndex + 1} • ${saved.score} điểm • ❤️ ${saved.lives} mạng`);
@@ -877,7 +898,7 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                       <div
                         key={`${r}-${c}`}
                         ref={(el) => { cellRefs.current[`${r}-${c}`] = el; }}
-                        className="w-[30px] h-[32px] sm:w-[36px] sm:h-[38px] md:w-[42px] md:h-[44px] invisible"
+                        className="w-[32px] h-[34px] sm:w-[38px] sm:h-[40px] md:w-[44px] md:h-[46px] invisible"
                       />
                     );
                   }
@@ -887,7 +908,7 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                       <div
                         key={`${r}-${c}`}
                         ref={(el) => { cellRefs.current[`${r}-${c}`] = el; }}
-                        className="w-[30px] h-[32px] sm:w-[36px] sm:h-[38px] md:w-[42px] md:h-[44px]"
+                        className="w-[32px] h-[34px] sm:w-[38px] sm:h-[40px] md:w-[44px] md:h-[46px]"
                       />
                     );
                   }
@@ -904,7 +925,7 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                       transition={{ duration: 0.28 }}
                       whileTap={{ scale: 0.88 }}
                       onClick={() => handleCellClick(r, c)}
-                      className={`w-[30px] h-[32px] sm:w-[36px] sm:h-[38px] md:w-[42px] md:h-[44px] rounded-lg flex items-center justify-center text-[17px] sm:text-[20px] md:text-[23px] cursor-pointer select-none transition-shadow ${
+                      className={`w-[32px] h-[34px] sm:w-[38px] sm:h-[40px] md:w-[44px] md:h-[46px] rounded-lg flex items-center justify-center cursor-pointer select-none transition-shadow overflow-hidden ${
                         isSelected
                           ? 'pikachu-cell-selected z-10'
                           : isHint
@@ -912,7 +933,20 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                           : 'pikachu-cell'
                       }`}
                     >
-                      {val}
+                      {brokenSprites[val] ? (
+                        <span className="text-lg">{getFallbackEmoji(val)}</span>
+                      ) : (
+                        <img
+                          src={getPokemonSpriteUrl(val)}
+                          alt={`pokemon-${val}`}
+                          draggable={false}
+                          onError={() =>
+                            setBrokenSprites((prev) => ({ ...prev, [val]: true }))
+                          }
+                          className="w-[92%] h-[92%] object-contain pointer-events-none select-none"
+                          style={{ imageRendering: 'pixelated' }}
+                        />
+                      )}
                     </motion.div>
                   );
                 })

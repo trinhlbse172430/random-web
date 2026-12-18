@@ -24,14 +24,14 @@
   border-radius: 999px;
 }
 
-/* 3D Mahjong Pikachu tile */
+/* 3D Mahjong Pikachu tile (Classic 2003 cream-ivory tone) */
 .pikachu-cell {
-  background: linear-gradient(180deg, #fff8f8 0%, #ffd6d6 100%);
-  border-top: 1px solid #ffb8b8;
-  border-left: 1px solid #ffb8b8;
-  border-right: 2px solid #e68a8a;
-  border-bottom: 4px solid #d46a6a;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.16);
+  background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
+  border-top: 1px solid #fff5dc;
+  border-left: 1px solid #f0ddb8;
+  border-right: 2px solid #d4b483;
+  border-bottom: 4px solid #b8945f;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.18);
 }
 .pikachu-cell-selected {
   background: linear-gradient(180deg, #fffbe6 0%, #ffe082 100%);

@@ -390,14 +390,10 @@ export default function VinylMusicPlayer({ playing, onToggle, onSetPlaying, cove
           className="relative w-10 h-10 rounded-full bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-950 border-2 border-white/30 flex items-center justify-center shrink-0 cursor-pointer overflow-hidden shadow-inner"
           title={playing ? 'Tạm dừng nhạc' : 'Phát nhạc'}
         >
-          <motion.div
-            animate={{ rotate: playing ? 360 : 0 }}
-            transition={
-              playing
-                ? { repeat: Infinity, duration: 5, ease: 'linear' }
-                : { duration: 0.4 }
-            }
-            className="w-full h-full flex items-center justify-center relative"
+          <div
+            className={`w-full h-full flex items-center justify-center relative will-change-transform ${
+              playing ? 'animate-[spin_5s_linear_infinite]' : ''
+            }`}
           >
             <div className="absolute inset-1 rounded-full border border-white/10" />
             <img
@@ -406,7 +402,7 @@ export default function VinylMusicPlayer({ playing, onToggle, onSetPlaying, cove
               className="w-5 h-5 rounded-full object-cover border border-amber-200/70"
             />
             <div className="absolute w-1.5 h-1.5 rounded-full bg-neutral-900 border border-white/40" />
-          </motion.div>
+          </div>
         </button>
 
         <button

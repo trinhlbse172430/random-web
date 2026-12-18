@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Settings2, Sparkles, Gamepad2, Ticket } from 'lucide-react';
+import { Settings2, Dices, Gamepad2, Ticket } from 'lucide-react';
 import { playSound } from '../utils/sound';
 
 const SWEET_QUOTES = [
-  'Hôm nay em bé xinh lắm đó nha ✨',
-  'Ăn gì cũng được, miễn là đi cùng em 💖',
+  'Hôm nay em bé xinh lắm đó nha 💖',
+  'Ăn gì cũng được, miễn là đi cùng em 💕',
   'Anh Trình luôn sẵn sàng chiều ý em bé 🥰',
   'Chơi Pikachu phá kỷ lục nhận thưởng nha ⚡',
 ];
@@ -60,7 +60,7 @@ export default function SpinWheelCard({
 
     if (trimmedWish !== '') {
       playSound('levelup', soundEnabled);
-      setResult(`✨ ${trimmedWish} ✨`);
+      setResult(`💖 ${trimmedWish} 💖`);
       setResultType('wish');
       fireDualConfetti();
       return;
@@ -99,8 +99,8 @@ export default function SpinWheelCard({
       transition={{ duration: 0.7, ease: 'easeOut' }}
       className={`w-full max-w-[420px] rounded-[26px] p-6 sm:p-7 backdrop-blur-xl border shadow-[0_24px_60px_rgba(0,0,0,0.38)] text-center transition-colors duration-500 ${theme.cardBg}`}
     >
-      <h1 className={`text-[1.4rem] sm:text-[1.5rem] font-bold mb-1 tracking-tight transition-colors duration-500 ${theme.headingColor}`}>
-        ✨ Chào mừng em bé N.Quỳnh ✨
+      <h1 className={`text-[1.22rem] sm:text-[1.32rem] whitespace-nowrap font-bold mb-1 tracking-tight transition-colors duration-500 ${theme.headingColor}`}>
+        ❤️ Chào mừng em bé N.Quỳnh ❤️
       </h1>
 
       {/* Câu ngọt ngào tự đổi */}
@@ -177,7 +177,7 @@ export default function SpinWheelCard({
         >
           {/* Shimmer sweep */}
           <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-          <Sparkles className={`w-5 h-5 ${isSpinning ? 'animate-spin' : ''}`} />
+          <Dices className={`w-5 h-5 ${isSpinning ? 'animate-spin' : ''}`} />
           <span>{isSpinning ? 'ĐANG CHỌN MÓN...' : 'CHỐT ĐƠN!'}</span>
         </motion.button>
 

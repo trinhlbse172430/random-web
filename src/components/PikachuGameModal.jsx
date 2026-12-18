@@ -875,7 +875,7 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                     transition={{ duration: 0.42, ease: 'easeOut' }}
                     className="absolute -translate-x-1/2 -translate-y-1/2 text-xs"
                   >
-                    ✨
+                    ⭐
                   </motion.span>
                 ))}
               </div>

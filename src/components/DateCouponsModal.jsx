@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { X, Ticket, Plus, RotateCcw, Sparkles, CheckCircle2 } from 'lucide-react';
+import { X, Ticket, Plus, RotateCcw, Gift, CheckCircle2 } from 'lucide-react';
 import { playSound } from '../utils/sound';
 
 const COUPONS_KEY = 'nquynh_date_coupons_v1';
@@ -138,7 +138,7 @@ export default function DateCouponsModal({
       id: `custom-${Date.now()}`,
       emoji: newEmoji.trim() || '💝',
       title,
-      desc: newDesc.trim() || 'Đặc quyền riêng anh Trình tặng em bé N.Quỳnh ✨',
+      desc: newDesc.trim() || 'Đặc quyền riêng anh Trình tặng em bé N.Quỳnh 💖',
       gradient: CUSTOM_GRADIENTS[coupons.length % CUSTOM_GRADIENTS.length],
       used: false,
       usedAt: null,
@@ -149,7 +149,7 @@ export default function DateCouponsModal({
     setNewEmoji('💝');
     setShowAdd(false);
     playSound('click', soundEnabled);
-    if (onToast) onToast(`✨ Đã thêm thẻ mới: ${title}`);
+    if (onToast) onToast(`🎟️ Đã thêm thẻ mới: ${title}`);
   };
 
   const handleResetAll = () => {
@@ -316,7 +316,7 @@ export default function DateCouponsModal({
                         onClick={() => handleRedeem(coupon)}
                         className="w-full py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:brightness-105 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5 active:scale-95 transition cursor-pointer"
                       >
-                        <Sparkles className="w-3.5 h-3.5" />
+                        <Gift className="w-3.5 h-3.5" />
                         <span>Sử dụng ngay</span>
                       </button>
                     )}

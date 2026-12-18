@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const BURST_ICONS = ['💖', '✨', '💕', '🌸', '💗'];
+const BURST_ICONS = ['💖', '❤️', '💕', '🌸', '💗'];
 
 export default function ClickSparkles({ enabled = true }) {
   const [bursts, setBursts] = useState([]);

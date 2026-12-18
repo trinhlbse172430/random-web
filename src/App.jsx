@@ -113,17 +113,23 @@ export default function App() {
         {showIntro && <IntroEnvelope onOpen={handleOpenGift} />}
       </AnimatePresence>
 
-      {/* Blurred cozy bokeh background */}
+      {/* Blurred cozy bokeh background (isolated on GPU layer to prevent flicker) */}
       <div
-        className="fixed inset-0 bg-cover bg-center scale-110 z-0 transition-all duration-700"
+        className="fixed inset-0 bg-cover bg-center z-0 pointer-events-none"
         style={{
           backgroundImage: `url('${activePhotoSrc}')`,
           filter: theme.bgFilter,
+          transform: 'translate3d(0, 0, 0) scale(1.1)',
+          backfaceVisibility: 'hidden',
+          willChange: 'transform',
         }}
       />
       <div
-        className="fixed inset-0 z-[1] transition-colors duration-700 pointer-events-none"
-        style={{ backgroundColor: theme.overlayTint }}
+        className="fixed inset-0 z-[1] transition-colors duration-500 pointer-events-none"
+        style={{
+          backgroundColor: theme.overlayTint,
+          transform: 'translate3d(0, 0, 0)',
+        }}
       />
 
       {/* Interactive Theme Particles & Click Heart Bursts */}

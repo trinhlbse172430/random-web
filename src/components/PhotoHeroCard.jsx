@@ -2,7 +2,6 @@ import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   CalendarHeart,
-  Sparkles,
   RotateCw,
   Heart,
   Pencil,
@@ -16,7 +15,7 @@ const LOVE_DATE_KEY = 'nquynh_love_start_date';
 const LOVE_LETTER_KEY = 'nquynh_love_letter';
 
 const DEFAULT_LETTER =
-  'Gửi em bé N.Quỳnh 💖\n\nCảm ơn em vì đã luôn ở bên cạnh anh Trình. Dù hôm nay ăn gì, uống gì hay đi đâu, chỉ cần có em đi cùng là anh thấy vui nhất rồi.\n\nChúc em bé của anh lúc nào cũng xinh đẹp, bình an và cười thật nhiều nha! ✨';
+  'Gửi em bé N.Quỳnh 💖\n\nCảm ơn em vì đã luôn ở bên cạnh anh Trình. Dù hôm nay ăn gì, uống gì hay đi đâu, chỉ cần có em đi cùng là anh thấy vui nhất rồi.\n\nChúc em bé của anh lúc nào cũng xinh đẹp, bình an và cười thật nhiều nha! ❤️';
 
 function calcDaysTogether(dateStr) {
   if (!dateStr) return null;
@@ -122,7 +121,7 @@ export default function PhotoHeroCard({
       if (typeof reader.result === 'string') {
         onAddPhoto({
           src: reader.result,
-          caption: '✨ Kỷ niệm đẹp của 2 đứa ✨',
+          caption: '💖 Kỷ niệm đẹp của 2 đứa 💖',
           tag: `Ảnh #${photos.length + 1}`,
         });
       }
@@ -211,7 +210,7 @@ export default function PhotoHeroCard({
 
             {/* Top left badge */}
             <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-amber-100 text-xs font-semibold flex items-center gap-1 border border-white/25">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400" />
               <span>{currentPhoto.tag || 'Em bé N.Quỳnh'}</span>
             </div>
 
@@ -342,7 +341,7 @@ export default function PhotoHeroCard({
                 >
                   <CalendarHeart className="w-3.5 h-3.5 text-rose-300" />
                   {daysTogether !== null ? (
-                    <span>Bên nhau {daysTogether} ngày rồi nè ✨</span>
+                    <span>Bên nhau {daysTogether} ngày rồi nè 💖</span>
                   ) : (
                     <span>Đặt ngày kỷ niệm của 2 đứa 💌</span>
                   )}

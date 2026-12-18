@@ -9,7 +9,7 @@ export default function AmbientParticles({ enabled = true, theme }) {
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
 
-    const chars = theme?.particleChars || ['❤️', '💖', '💕', '✨'];
+    const chars = theme?.particleChars || ['❤️', '💖', '💕', '🌸'];
     const dotColor = theme?.dotColor || '#fff9eb';
     const dotGlow = theme?.dotGlow || '#ffe4a3';
 

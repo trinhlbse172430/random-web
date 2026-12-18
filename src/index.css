@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    background: #1a120b;
+    font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 110, 140, 0.45);
+  border-radius: 999px;
+}
+
+/* 3D Mahjong Pikachu tile */
+.pikachu-cell {
+  background: linear-gradient(180deg, #fff8f8 0%, #ffd6d6 100%);
+  border-top: 1px solid #ffb8b8;
+  border-left: 1px solid #ffb8b8;
+  border-right: 2px solid #e68a8a;
+  border-bottom: 4px solid #d46a6a;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.16);
+}
+.pikachu-cell-selected {
+  background: linear-gradient(180deg, #fffbe6 0%, #ffe082 100%);
+  border-top-color: #f9ca24;
+  border-left-color: #f9ca24;
+  border-right-color: #e1a100;
+  border-bottom-color: #c28500;
+  box-shadow: 0 0 14px #fdcb6e;
+}
+.pikachu-cell-hint {
+  background: linear-gradient(180deg, #e0fff4 0%, #55efc4 100%);
+  border-top-color: #00b894;
+  border-left-color: #00b894;
+  border-right-color: #00997a;
+  border-bottom-color: #007a61;
+  animation: hintPulse 0.7s infinite alternate;
+}
+
+@keyframes hintPulse {
+  from {
+    box-shadow: 0 0 4px #00b894;
+  }
+  to {
+    box-shadow: 0 0 16px #00cec9;
+  }
+}
+
+.danger-pulse {
+  animation: dangerBorder 0.7s infinite alternate;
+}
+
+@keyframes dangerBorder {
+  from {
+    border-color: #ff1744;
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.6);
+  }
+  to {
+    border-color: #ff9f43;
+    box-shadow: 0 0 28px rgba(255, 23, 68, 1);
+  }
+}

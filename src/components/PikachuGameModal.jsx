@@ -20,7 +20,7 @@ const FALLBACK_EMOJIS = [
 ];
 
 function getPokemonSpriteUrl(id) {
-  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 }
 
 function getFallbackEmoji(id) {
@@ -944,7 +944,6 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                             setBrokenSprites((prev) => ({ ...prev, [val]: true }))
                           }
                           className="w-[92%] h-[92%] object-contain pointer-events-none select-none"
-                          style={{ imageRendering: 'pixelated' }}
                         />
                       )}
                     </motion.div>

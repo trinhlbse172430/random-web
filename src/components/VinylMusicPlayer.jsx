@@ -7,6 +7,8 @@ import {
   SkipForward,
   ListMusic,
   Shuffle,
+  Repeat,
+  Repeat1,
   Volume2,
   X,
   Music2,
@@ -40,6 +42,7 @@ export default function VinylMusicPlayer({ playing, onToggle, onSetPlaying, cove
   const [playlist, setPlaylist] = useState(INITIAL_LIST);
   const [trackIdx, setTrackIdx] = useState(0);
   const [shuffle, setShuffle] = useState(false);
+  const [repeatOne, setRepeatOne] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [volume, setVolume] = useState(75);
@@ -50,10 +53,12 @@ export default function VinylMusicPlayer({ playing, onToggle, onSetPlaying, cove
   const audioRef = useRef(null);
   const playlistRef = useRef(playlist);
   const shuffleRef = useRef(shuffle);
+  const repeatOneRef = useRef(repeatOne);
   const trackIdxRef = useRef(trackIdx);
 
   playlistRef.current = playlist;
   shuffleRef.current = shuffle;
+  repeatOneRef.current = repeatOne;
   trackIdxRef.current = trackIdx;
 
   const currentTrack = playlist[trackIdx] || playlist[0];
@@ -80,7 +85,15 @@ export default function VinylMusicPlayer({ playing, onToggle, onSetPlaying, cove
   useEffect(() => {
     const audio = new Audio();
     audio.volume = 0.75;
-    const onEnded = () => handleNext();
+    const onEnded = () => {
+      if (repeatOneRef.current) {
+        audio.currentTime = 0;
+        setCurrentTime(0);
+        audio.play().catch(() => {});
+      } else {
+        handleNext();
+      }
+    };
     const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0);
     const onLoadedMetadata = () => setDuration(audio.duration || 0);
 
@@ -254,6 +267,25 @@ export default function VinylMusicPlayer({ playing, onToggle, onSetPlaying, cove
                   className="w-full accent-rose-400 cursor-pointer h-1.5"
                 />
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setRepeatOne((r) => {
+                    const next = !r;
+                    if (onToast) onToast(next ? '🔂 Đã bật phát lặp lại 1 bài' : '🔁 Phát lặp cả danh sách');
+                    return next;
+                  });
+                }}
+                className={`p-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
+                  repeatOne
+                    ? 'bg-rose-500 border-rose-300 text-white'
+                    : 'bg-white/10 border-white/15 text-white/75 hover:text-white'
+                }`}
+                title={repeatOne ? 'Đang lặp lại 1 bài' : 'Lặp lại 1 bài'}
+              >
+                {repeatOne ? <Repeat1 className="w-4 h-4" /> : <Repeat className="w-4 h-4" />}
+              </button>
 
               <button
                 type="button"

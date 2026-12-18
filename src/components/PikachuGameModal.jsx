@@ -943,7 +943,7 @@ export default function PikachuGameModal({ open, onClose, onToast, soundEnabled,
                           onError={() =>
                             setBrokenSprites((prev) => ({ ...prev, [val]: true }))
                           }
-                          className="w-[92%] h-[92%] object-contain pointer-events-none select-none"
+                          className="w-[88%] h-[88%] object-contain pointer-events-none select-none drop-shadow-sm"
                         />
                       )}
                     </motion.div>

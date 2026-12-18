@@ -27,6 +27,33 @@ function calcDaysTogether(dateStr) {
   return diff >= 0 ? diff + 1 : 0;
 }
 
+function isoToDMY(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function dmyToIso(dmy) {
+  const m = dmy.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const day = parseInt(m[1], 10);
+  const month = parseInt(m[2], 10);
+  const year = parseInt(m[3], 10);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) return null;
+  const dt = new Date(year, month - 1, day);
+  if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) return null;
+  const dd = String(day).padStart(2, '0');
+  const mm = String(month).padStart(2, '0');
+  return `${year}-${mm}-${dd}`;
+}
+
+function formatDMYInput(raw) {
+  const digits = raw.replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
 export default function PhotoHeroCard({
   photos,
   activeIndex,
@@ -37,6 +64,8 @@ export default function PhotoHeroCard({
   const [loveDate, setLoveDate] = useState(
     () => localStorage.getItem(LOVE_DATE_KEY) || ''
   );
+  const [draftDate, setDraftDate] = useState(() => isoToDMY(localStorage.getItem(LOVE_DATE_KEY) || ''));
+  const [dateError, setDateError] = useState(false);
   const [editingDate, setEditingDate] = useState(false);
   const [flipped, setFlipped] = useState(false);
 
@@ -102,10 +131,23 @@ export default function PhotoHeroCard({
     e.target.value = '';
   };
 
-  const handleSaveDate = (val) => {
-    setLoveDate(val);
-    if (val) localStorage.setItem(LOVE_DATE_KEY, val);
-    else localStorage.removeItem(LOVE_DATE_KEY);
+  const handleSaveDate = (e) => {
+    if (e) e.preventDefault();
+    if (!draftDate.trim()) {
+      setLoveDate('');
+      localStorage.removeItem(LOVE_DATE_KEY);
+      setDateError(false);
+      setEditingDate(false);
+      return;
+    }
+    const iso = dmyToIso(draftDate);
+    if (!iso) {
+      setDateError(true);
+      return;
+    }
+    setDateError(false);
+    setLoveDate(iso);
+    localStorage.setItem(LOVE_DATE_KEY, iso);
     setEditingDate(false);
   };
 
@@ -248,25 +290,53 @@ export default function PhotoHeroCard({
             {/* Đếm ngày yêu */}
             <div className="mt-2 flex items-center justify-center">
               {editingDate ? (
-                <div className="flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-full shadow">
+                <form
+                  onSubmit={handleSaveDate}
+                  className={`flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-full shadow border ${
+                    dateError ? 'border-red-500 ring-2 ring-red-300' : 'border-transparent'
+                  }`}
+                >
                   <input
-                    type="date"
-                    defaultValue={loveDate}
-                    onChange={(e) => handleSaveDate(e.target.value)}
-                    className="text-xs text-rose-700 font-semibold bg-transparent outline-none"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={10}
+                    value={draftDate}
+                    onChange={(e) => {
+                      setDateError(false);
+                      setDraftDate(formatDMYInput(e.target.value));
+                    }}
+                    placeholder="dd/mm/yyyy"
+                    autoFocus
+                    className="w-[86px] text-center text-xs text-rose-700 font-bold bg-transparent outline-none placeholder-rose-300"
                   />
                   <button
+                    type="submit"
+                    className="px-2 py-0.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold flex items-center gap-0.5 cursor-pointer transition"
+                    title="Lưu ngày kỷ niệm"
+                  >
+                    <Check className="w-3 h-3" /> Lưu
+                  </button>
+                  <button
                     type="button"
-                    onClick={() => setEditingDate(false)}
-                    className="text-xs text-gray-500 hover:text-rose-600 font-bold px-1 cursor-pointer"
+                    onClick={() => {
+                      setDateError(false);
+                      setDraftDate(isoToDMY(loveDate));
+                      setEditingDate(false);
+                    }}
+                    className="text-xs text-gray-400 hover:text-rose-600 font-bold px-1 cursor-pointer"
+                    title="Hủy"
                   >
                     ✕
                   </button>
-                </div>
+                </form>
               ) : (
                 <button
                   type="button"
-                  onClick={() => setEditingDate(true)}
+                  onClick={() => {
+                    setDateError(false);
+                    setDraftDate(isoToDMY(loveDate));
+                    setEditingDate(true);
+                  }}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 hover:bg-white/30 text-amber-50 text-xs font-semibold border border-white/30 transition cursor-pointer"
                   title="Bấm để đặt ngày kỷ niệm"
                 >
